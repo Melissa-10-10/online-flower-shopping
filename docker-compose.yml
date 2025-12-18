@@ -1,0 +1,33 @@
+version: '3.9'
+services:
+  api:
+    build: ./backend
+    ports:
+      - '4000:4000'
+    environment:
+      - PORT=4000
+    depends_on:
+      - db
+  web:
+    build: ./frontend
+    ports:
+      - '5173:5173'
+    depends_on:
+      - api
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: flower
+      POSTGRES_PASSWORD: flowerpass
+      POSTGRES_DB: flowerdb
+    ports:
+      - '5432:5432'
+    volumes:
+      - db_data:/var/lib/postgresql/data
+volumes:
+  db_data:
+
+
+
+
+
